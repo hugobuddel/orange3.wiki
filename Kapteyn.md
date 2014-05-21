@@ -1,14 +1,13 @@
 # Orange installation instructions for the Kapteyn Astronomical Institute
 
-> #####
-> # Intialization
-> #
+## Intialization
 
-> # Set an installation directory
+### Set an installation directory
+
 > export ORANGEDIR=${HOME}/myorange3
 > cd $ORANGEDIR
 
-> # Add modules
+### Add modules
 > module add anaconda3/1.9.2
 > module add qt/4.8.5
 
