@@ -115,7 +115,7 @@ pushd qt-graph-helpers
 python3 setup.py build
 python3 setup.py install
 popd
-
+```
 
 ## Orange
 ```
