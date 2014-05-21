@@ -7,4 +7,8 @@ Welcome to the orange3 wiki!
 [Installation on OSX Mountain Lion](https://github.com/biolab/orange3/wiki/Installation-on-OSX-Mountain-Lion)
 
 ## HugoBuddel Branch
-The hugobuddel branch is primarily created to investigate the possibility of using [[Orange on Scientific Linux 6.5|SL65]].
+The HugoBuddel branch is created to 
+* add data pulling functionality
+* to add functionality for astronomical data (e.g. VOTable support)
+* to add SAMP connectivity (Simple Application Messaging Protocol)
+* to improve compatibility with  [[Orange on Scientific Linux 6.5|SL65]].
