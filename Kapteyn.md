@@ -3,11 +3,11 @@
 ## Intialization
 
 ### Set an installation directory
-
-`export ORANGEDIR=${HOME}/myorange3`
-
-`cd $ORANGEDIR`
-
+```
+# test
+export ORANGEDIR=${HOME}/myorange3
+cd $ORANGEDIR`
+```
 
 ### Add modules
 > module add anaconda3/1.9.2
