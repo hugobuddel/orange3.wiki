@@ -2,26 +2,25 @@
 
 ## Intialization
 
-### Set an installation directory
 ```
-# test
+# Set an installation directory
 export ORANGEDIR=${HOME}/myorange3
 cd $ORANGEDIR`
+
+# Add modules
+module add anaconda3/1.9.2
+module add qt/4.8.5
+
+# Fix QTDIR
+echo $QTDIR
+#/Software/users/modules/6/software/qt/4.8.5/lib
+export QTDIR=/Software/users/modules/6/software/qt/4.8.5
+
+# Fix LD_LIBRARY_PATH
+echo $LD_LIBRARY_PATH
+#/Software/users/modules/6/software/qt/4.8.5/lib:/opt/oracle:/usr/local/pgplot
+export LD_LIBRARY_PATH=/Software/users/modules/6/software/anaconda3/1.9.2/lib:${LD_LIBRARY_PATH}
 ```
-
-### Add modules
-> module add anaconda3/1.9.2
-> module add qt/4.8.5
-
-> # Fix QTDIR
-> echo $QTDIR
-> #/Software/users/modules/6/software/qt/4.8.5/lib
-> export QTDIR=/Software/users/modules/6/software/qt/4.8.5
-
-> # Fix LD_LIBRARY_PATH
-> echo $LD_LIBRARY_PATH
-> #/Software/users/modules/6/software/qt/4.8.5/lib:/opt/oracle:/usr/local/pgplot
-> export LD_LIBRARY_PATH=/Software/users/modules/6/software/anaconda3/1.9.2/lib:${LD_LIBRARY_PATH}
 
 
 > #####
