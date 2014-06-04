@@ -117,6 +117,17 @@ python3 setup.py install
 popd
 ```
 
+## AstroPy
+AstroPy contains several astronomical tools including a SAMP library.
+```
+pip install cython
+git clone git@github.com:astropy/astropy.git
+pushd astropy
+python setup.py build
+python setup.py install
+popd
+```
+
 ## Orange
 ```
 #git clone https://github.com/biolab/orange3.git
