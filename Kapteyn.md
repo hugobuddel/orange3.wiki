@@ -85,7 +85,7 @@ python -c "from PyQt4.QtGui import QGraphicsDropShadowEffect"
 
 ## Simple Orange dependencies
 ```
-# Should all be there already
+# Many of these might be there already
 pip install numpy
 pip install scipy
 pip install scikit-learn
@@ -93,6 +93,7 @@ pip install nose
 pip install mock
 pip install Jinja2
 pip install Sphinx
+pip install sqlparse
 
 # These are not really optional at all
 pip install psycopg2
