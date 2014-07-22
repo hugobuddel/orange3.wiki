@@ -26,7 +26,7 @@ Most widgets only need a specific subset of the data. For example, for a scatter
 * Let the widgets access a specific part of the original table.
 * Let the widgets create a new table that represents only the desired subset.
 
-A combination/unification of these two might be the best option. The widgets access a specific subset of the a `LazyTable'. As a result, the `LazyTable` creates a new `LazyTable` that represents only that subset and returns it to the widget. The `Filter` classes can be for the creation of these filtered tables, see e.g [#9].
+A combination/unification of these two might be the best option. The widgets access a specific subset of the a `LazyTable`. As a result, the `LazyTable` creates a new `LazyTable` that represents only that subset and returns it to the widget. The `Filter` classes can be for the creation of these filtered tables, see e.g [Issue #9](https://github.com/hugobuddel/orange3/issues/9).
 
 ### How to specify RoI
 (Placeholder. How to specify Region of Interest? Current dictionary implementation is annoying. Ultimately translate everything to `Filter` classes and use those?)
