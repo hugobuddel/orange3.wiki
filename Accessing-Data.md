@@ -1,6 +1,83 @@
+
 # Pulling Methods for Accessing Data
 
-Data pulling requires different ways of accessing the data than originally provided by Orange.
+Data pulling requires different ways of accessing the data than originally provided by Orange. This page describes the problem
+* from the perspective of (a hypothetical/possible) ideal implementation, and
+* from the perspective of the current implementation.
+
+# From the perspective of ideal implementation
+
+The ways to pull data should be described in generic terms as much as possible. That is, the exact nature of the dataset should not matter when designing the ways to access data; these can be filled in on a per case basis.
+
+Nevertheless, it is useful to focus on a specific scenario. Here we consider a set of instances with specific features. There can be an arbitrary, unknown but deterministic, and/or infinite, number of instances. No specific ordering/ranking of instances should be assumed. The features can be arbitrary in number as well, but can be considered known.
+
+Ultimately, there are only a three relevant ways to access a dataset:
+* Accessing a specific item in the dataset.
+* Creating a conceptual subset/selection of the dataset.
+* Iterating through the dataset.
+
+## Accessing a specific item
+Accessing a specific item in the dataset will return an atomary piece of information of the dataset. E.g. this will often be a floating point number. For a set of instances a specific item is identified by
+* a (unique/unambigous) identifier of the instance,
+* a (unique/unambigous) identifier of the feature,
+* a desired precission.
+
+Multiple items could be accessed at the same time by specifying a multiple of the above identifiers in some fashion.
+
+### Identifier of the Instance
+A unique and unambigous identifier of each instance is necessary to access a specific data item in a set of instances. Some type of instances might not have such an identifier and can therefore not use this access method.
+
+These identifiers should, in principle, be considered part of the instance and is therefore independent of implementation. The identifiers should not be considered sortable, because the instances themselves have no intrinsic sorting.
+
+Nonetheless, it can be useful to refer to a specific instance based on some arbitrary ordering that is imposed upon the dataset.
+
+### Identifier of the Feature
+(Placeholder. Just a string? UCD for astro?)
+
+### Desired Precission of the Feature.
+The feature of any instance can be estimated to arbitrary levels of precission. For completeness it is therefore necessary to specify the desired precission. The identifiers of the instance and the feature define a conceptual datum and should therefore be separate from the specification of the precission.
+
+For simplicity the precission can be assumed fixed. However, a varying level of precission can be a distinguishing factor for data pulling. For example it could allow a very quick but inprecise determination of the value of a feature to be used for quick inspection and a more complex feature determination for a relevant subset of the data.
+
+### Possible Implementation
+For tabular data in Orange, e.g. the `LazyTable` the above can be implemented in the `__getitem__()` function.
+* A string can be used to identify a unique instance. In practice this string will often encode a number, since most, but not all, domains use numerical identifiers of instances. Nevertheless, these idenitifiers might not be sequential, and do not quantify anything, so there is little benefit in considering them to be numbers.
+* An integer can be used to refer to a specific instance in the arbitrary way data is stored internally. This is mainly for backwards compatibility with existing parts of Orange. This number will refer to the materialized row index and thus requires either the backend to provide an easy way to predict the row number of an instance or large parts of the data to be (temporarily) materialized.
+* Features(/attributes) can be specified by whatever is possible to currently specify features. Preferably by there name, but also by their index in the domain of the dataset.
+* The precission can be considered fixed.
+
+(TODO: Get the instance first, the feature second.)
+
+(TODO: Multiple instances / features.)
+
+## Subset Creation 
+Creating a subset of the data can be considered as
+* selecting all instances for which a specific condition on their features hold and
+* selecting a set of features.
+
+(Placeholder.)
+
+### Possible Implementation
+Placeholder: TBD!
+* Should result in a new `LazyTable`?
+* Use `__getitem__()` again as interface? How to specify the selection? Like above but give a condition/clause instead of specifying instance identifiers? How to formulate such a condition? Like an SQL where clause? Or like a Python structure a la the `Select` class in Astro-WISE?
+* The desired features can probably be implemented in the same way as they are for getting features for a single instance.
+* Implement using the `Filter` classes? Or use the `Filter` classes also as interface (seems ugly)?
+
+
+## Iterating over the Instances
+In the sections below two methods are described to access the data: accessing the full data directly and accessing representative subsets. This can be replaced by a mechanism to iterate of the data in such a way that any set of instances is representative (to some extend).
+
+### Possible Implementation
+Iterating over the instances can be implemented with the `__iter__()` method of the `LazyTable()`. This translates very well to recursively pulling of data in the Scheme. Perhaps use yield?
+
+Widgets that currently access `X` (and `Y`, `metas`) directly should preferably be rewritten to perform iteration if possible. Probably this will already happen with the scatterplot for to the `SqlTable` class. Perhaps widgets access the `numpy` array `X` because this is fast. However, it might be even faster to iterate and with just in time compilation (e.g. `jit` in `numba`).
+
+The data delivery widgets should be able to provide the data in a representative way through iteration. Currently this is not possible for most of the lazy widgets.
+
+For backwards compatibility, any data that has been instantiated should still be kept in `X` (and `Y`, `metas`).
+
+# From the perspective of current implementation
 
 ## Access one or more specific rows 
 Orange provides functionality to request rows by their row index. This works fine for tables fully materialized in memory, but is problematic for living datasets. Also filtered tables that are created from other tables pose a conceptual problem.
