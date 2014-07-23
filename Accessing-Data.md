@@ -89,6 +89,10 @@ In essence, the problem comes down to the question what this row_index means. Th
 * The row of the (to-be) materialized data. This is what the `Table` and `SqlTable` use. This is problematic because it might be hard to figure out what the order of the rows will be without materializing all the data, at least up to that row. It's even more difficult with slicing, which `SqlTable` hasn't solved.
 * The (globally unique) identifier of the row in the original dataset. Most astronomical datasets have a unique identifier for each row. Even though these might be numerical it would be more appropriate to see them as names (that is, strings). There is currently no support for such unique row indexes.
 
+(David) - Does it make more sense to eliminate/bypass/override the use of row_index completely? Perhaps in line with what was discussed about supporting iteration?
+
+(David) - Or from a different point of view, does it matter if the row indices change/break? How are they used? It would disrupt sorting, but perhaps functionality like this should be disabled when working with LazyTable? Actually I'm not in favour of this, just throwing it out there as an option.
+
 ### Way forward
 (Placeholder. Use materialized row index for internal stuff within a widget, like looping over all materialized data? Use globally unique identifier for inter-widget and inter-application communication?)
 
@@ -129,5 +133,4 @@ What is necessary to implement such a mechanism is
 
 ### Extension beyond tables
 (Placeholder: The 'lower precision subset of the data' concept can be extended beyond tables. E.g. images could be accessed in varying resolutions. Numerical values (e.g. within tables) could be accessed in varying precision.)
-
 
