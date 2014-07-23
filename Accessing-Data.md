@@ -1,4 +1,3 @@
-
 # Pulling Methods for Accessing Data
 
 Data pulling requires different ways of accessing the data than originally provided by Orange. This page describes the problem
@@ -63,6 +62,9 @@ Placeholder: TBD!
 * Use `__getitem__()` again as interface? How to specify the selection? Like above but give a condition/clause instead of specifying instance identifiers? How to formulate such a condition? Like an SQL where clause? Or like a Python structure a la the `Select` class in Astro-WISE?
 * The desired features can probably be implemented in the same way as they are for getting features for a single instance.
 * Implement using the `Filter` classes? Or use the `Filter` classes also as interface (seems ugly)?
+* It seems that orange tables already support the concept of being a view onto another table. For example, see the Table.is_view() method(). This basically checks if a Table owns it's own data.
+  - Could we use this instead of LazyTable? It seems like the view and the underlying Table would each maintain their own row_index, so maybe this bypasses the need to maintain a seperate concept of row_index_full/row_index_materialized?
+  - It's not clear to me yet how we create such a table. We should check whether this view functionality is used anywhere and what options it opens up.
 
 
 ## Iterating over the Instances
@@ -127,6 +129,5 @@ What is necessary to implement such a mechanism is
 
 ### Extension beyond tables
 (Placeholder: The 'lower precision subset of the data' concept can be extended beyond tables. E.g. images could be accessed in varying resolutions. Numerical values (e.g. within tables) could be accessed in varying precision.)
-
 
 
