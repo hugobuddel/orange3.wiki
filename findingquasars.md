@@ -2,10 +2,24 @@
 
 To develop and test our prototype we search for quasars in the KiDS data in Astro-WISE.
 
-## Training and Testing Data
-Placeholder
+Ultimately, we will have a living classification of celestial objects. This classification will never be perfect, and there can be disagreement amongst scientist about edge cases.
 
-## Classification Data
+It needs to be discussed how such a living classification is maintained in Astro-WISE.
+
+## Training and Testing Data, achievable scenario for prototype
+Creating a classifier is done as follows, possibility 1.
+* The scientist requests the catalog with all known quasars. Initially we can use the BOSS DR7 Quasar list for this purpose.
+* The scientist requests the latest KiDS data for the known quasars. Astro-WISE creates a SourceCollection representing this, but does not create any new data. There is no mechanism for this yet in Astro-WISE.
+* The scientist requests a catalog of KiDS that certainly has no quasars. (This should certainly not include the known quasars, but perhaps also not the objects that might be a quasar.)
+* The scientist combines the two catalogs with labels indicating whether the objects are quasars or not.
+* The scientist tells Orange that this is the dataset that needs to be classified. E.g. through the highlight catalog SAMP message.
+* Orange will subsequently request subsets of the sources (rows) and attributes (columns) of this dataset needed to train and test the classifier. This should almost work with the data pulling functionality added to Orange.
+
+Creating a training set possibility 2. Similar to 1, except scientist requests directly classified catalog of objects in latest KiDS data. In the background, Astro-WISE performs the steps of possibility 1 autonomously. This requires a good way of storing classifications in Astro-WISE, which is not yet available.
+
+Creating a training set possibility 3. Similar to 1 or 2, but with non-binary classification. E.g. a probability measure of the objects being a quasar or not.
+
+## Classification Data, assuming perfect scenario
 The data to be classified can be accessed as follows. It is assumed that a trained classifier exist.
 * The scientist specifies that he/she wants to use the latest KiDS dataset. Astro-WISE creates a SourceCollection representing this, but does not create any new data. There is no mechanism for this yet in Astro-WISE.
 * The scientist optionally specifies a subset of this data. E.g. only new data, or bright objects, etc. This can be done with the data pulling functionality of SourceCollections.
