@@ -6,6 +6,9 @@ This Orange 3 branch is used to develop the following features:
 * Functionality for astronomical data (e.g. VOTable support).
 * SAMP connectivity (Simple Application Messaging Protocol).
 
+## Use Cases
+[[Finding Quasars|findingquasars]] is a use case for our project.
+
 ## Installation Guides
 
 * [Installation on Ubuntu 13.04](https://github.com/biolab/orange3/wiki/Installation-on-Ubuntu-13.04)
