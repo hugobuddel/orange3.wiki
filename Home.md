@@ -7,7 +7,8 @@ This Orange 3 branch is used to develop the following features:
 * SAMP connectivity (Simple Application Messaging Protocol).
 
 ## Use Cases
-[[Finding Quasars|findingquasars]] is a use case for our project.
+* [[Finding Quasars|findingquasars]] is a use case for our project.
+* There are several [[Demo Datasets|demosourcecollections]] to demo/test the technology.
 
 ## Installation Guides
 
