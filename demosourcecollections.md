@@ -74,3 +74,38 @@ universe3b.commit()
 universe3b.SCID
 1850841
 ```
+
+## Universe 4
+* Works well with classifier.
+
+```
+query = ' ( ("CLASS_STAR" <= 0.1) OR ("CLASS_STAR" >= 0.9) ) AND ("FLUX_RADIUS" BETWEEN 0 AND 10) AND ("MAG_ISO" BETWEEN 14 AND 25) '
+fs = FilterSources()
+fs.parent_collection = universe # demotile 899281
+fs.set_query(query)
+fs.data.number_of_sources()
+25127
+fs.name = "demouniverseclassifystars"
+#fs.commit()
+fs.SCID
+1881261
+fs.create_empty_sourcelist_data()
+fs.store_data(optimize=False)
+fs.commit()
+
+universe4b = External()
+universe4b.sourcelist_data = fs.sourcelist_data
+universe4b.sourcelist_sources = fs.sourcelist_data
+universe4b.name = "demouniverseclassifystarsb"
+universe4b.origin = "External of 1881261"
+universe4b.attribute_names = fs.attribute_names
+universe4b.attribute_columns = fs.attribute_columns
+universe4b.load_data()
+universe4b.commit()
+context.publish(universe4b, 3, commit = True)
+universe4b.SCID
+1881271
+
+samp = Samp()
+universe4b = (SourceCollection.name == "demouniverseclassifystarsb").max('creation_date')
+```
